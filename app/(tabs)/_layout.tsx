@@ -1,35 +1,52 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarActiveTintColor: "lime",
+        tabBarInactiveTintColor: "#518751ff",
+        headerShown: false
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Bosh sahifa",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="home-outline" color={color} size={size} />
+          )
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="continentList"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Qit'alar",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="globe" color={color} size={size} />
+          )
         }}
       />
+      <Tabs.Screen
+      name="tests"
+      options={{
+        title: "Testlar",
+        tabBarIcon: ({ color, size }) => (
+            <Ionicons name="school" color={color} size={size} />
+          )
+      }}
+      />
+      <Tabs.Screen
+      name="about"
+      options={{
+        title: "Haqida",
+        tabBarIcon: ({ color, size }) => (
+            <Ionicons name="grid" color={color} size={size} />
+          )
+      }}
+      />
+      
     </Tabs>
   );
 }
